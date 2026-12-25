@@ -1,14 +1,79 @@
+
+
+#include <math.h>
+#include <stdint.h>
+#include "F2806x_Device.h" 
+#include "F2806x_Examples.h"  
+
 #ifndef _PWM_H_
 #define _PWM_H_
-
-
-#include "F2806x_Device.h"
 
 
 #define FOC_PI             3.14159265358979323846f
 #define FOC_TWO_PI         6.28318530717958647692f
 #define FOC_SQRT3          1.73205080756887729353f
 #define FOC_INV_SQRT3      0.57735026918962576451f
+
+/*
+ * Пример для SYSCLK = 90 MHz.
+ * Замените на фактическую частоту после настройки PLL.
+ */
+#define SYSCLK_HZ       90000000UL
+#define PWM_FREQ_HZ       20000UL
+
+ 
+
+#define PWM_MIN_CMP_TICKS   2U   // не допускать CMPA=0
+#define PWM_MAX_CMP_TICKS   2U   // запас до TBPRD
+
+/*
+ * Dead-band в тактах TBCLK.
+ * При делителях TBCLK = 1 и SYSCLK = 90 MHz:
+ * 90 тиков = 1 мкс.
+ * Значение нужно подобрать под силовой каскад и драйвер.
+ */
+#define DEAD_BAND_TICKS       90U
+
+/*
+ * Инициализация одного ePWM.
+ * master = 1 для ePWM1, который задаёт синхронизацию;
+ * master = 0 для ePWM2/3.
+ */
+#define CONFIG_EPWM(P, MASTER)                                      \
+    do {                                                            \
+        (P).TBCTL.bit.CTRMODE   = TB_COUNT_UPDOWN;                   \
+        (P).TBCTL.bit.PHSEN     = TB_DISABLE;                        \
+        (P).TBCTL.bit.HSPCLKDIV = TB_DIV1;                           \
+        (P).TBCTL.bit.CLKDIV    = TB_DIV1;                           \
+        (P).TBCTL.bit.PRDLD     = TB_SHADOW;                         \
+        (P).TBCTR               = 0U;                               \
+        (P).TBPRD               = (uint16_t)tbprd;                   \
+                                                                    \
+        if (MASTER)                                                  \
+            (P).TBCTL.bit.SYNCOSEL = TB_CTR_ZERO;                    \
+        else                                                        \
+            (P).TBCTL.bit.SYNCOSEL = TB_SYNC_DISABLE;                \
+                                                                    \
+        /* CMPA загружается в shadow-регистр на нулевом счётчике. */ \
+        (P).CMPCTL.bit.SHDWAMODE = CC_SHADOW;                        \
+        (P).CMPCTL.bit.LOADAMODE = CC_CTR_ZERO;                      \
+        (P).CMPA.half.CMPA       = (uint16_t)(tbprd / 2U);            \
+                                                                    \
+        /* ePWMxA: переключение на совпадениях вверх/вниз. */        \
+        (P).AQCTLA.bit.CAU = AQ_CLEAR;                               \
+        (P).AQCTLA.bit.CAD = AQ_SET;                                 \
+                                                                    \
+        /* ePWMxB формируется dead-band-блоком как комплементарный. */\
+        (P).DBCTL.bit.IN_MODE  = DBA_ALL;                            \
+        (P).DBCTL.bit.OUT_MODE = DB_FULL_ENABLE;                     \
+        (P).DBCTL.bit.POLSEL   = DB_ACTV_HIC;                        \
+        (P).DBRED   = DEAD_BAND_TICKS;                    \
+        (P).DBFED   = DEAD_BAND_TICKS;                    \
+                                                                    \
+        /* Счётчики останавливаются при отладочной паузе CPU. */      \
+        (P).TBCTL.bit.FREE_SOFT = 2;                                 \
+    } while (0)
+
 
 
 typedef struct {
@@ -53,6 +118,11 @@ void hal_force_pwm_off(void);
 extern void hal_read_currents(float *ia, float *ib);
 extern float hal_read_dc_bus(void);
 extern float hal_get_electrical_angle_rad(void); 
-extern uint16_t hal_fault_active(void); 
+extern Bool hal_fault_active(void); 
 
+extern FOCOutput foc_step(FOCController *foc);
+extern  void pi_reset(PIController *pi);
+__interrupt void pwm_control_isr(void);
+
+void InitEPwmGPIOAndModules(void);
 #endif

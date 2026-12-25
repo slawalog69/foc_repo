@@ -9,10 +9,7 @@ ePWM, dead-time, защиты и датчика положения завися�
 
 
 */
-
-
-#include <math.h>
-#include <stdint.h>
+ 
 
 #include "main.h"
 
@@ -31,7 +28,7 @@ static float wrap_angle(float a)
     return a;
 }
 
-static void pi_reset(PIController *pi)
+void pi_reset(PIController *pi)
 {
     pi->integral = 0.0f;
 }
@@ -80,6 +77,7 @@ void foc_init(FOCController *foc, float pwm_period_s)
     foc->pi_q.out_max = 0.0f;
     pi_reset(&foc->pi_q);
 }
+
 
 /*
  * Выполняется каждый PWM-период после получения измерений ADC
@@ -157,10 +155,6 @@ FOCOutput foc_step(FOCController *foc)
     out.valid = 1u;
     return out;
 }
-
-volatile FOCController g_foc;
-volatile uint16_t g_trip_fault;
-  
 
 /*Что нужно настроить для реального F28062
 ADC: запускать измерение токов синхронно с ePWM, желательно в подходящей точке периода; 

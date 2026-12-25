@@ -17,10 +17,57 @@
 		<nature>org.eclipse.cdt.managedbuilder.core.managedBuildNature</nature>
 		<nature>org.eclipse.cdt.core.ccnature</nature>
 	</natures>
+	<linkedResources>
+		<link>
+			<name>std_drv</name>
+			<type>2</type>
+			<locationURI>virtual:/virtual</locationURI>
+		</link>
+		<link>
+			<name>std_drv/F2806x_CodeStartBranch.asm</name>
+			<type>1</type>
+			<locationURI>C2000WarePATH/device_support/f2806x/common/source/F2806x_CodeStartBranch.asm</locationURI>
+		</link>
+		<link>
+			<name>std_drv/F2806x_DefaultIsr.c</name>
+			<type>1</type>
+			<locationURI>C2000WarePATH/device_support/f2806x/common/source/F2806x_DefaultIsr.c</locationURI>
+		</link>
+		<link>
+			<name>std_drv/F2806x_GlobalVariableDefs.c</name>
+			<type>1</type>
+			<locationURI>C2000WarePATH/device_support/f2806x/headers/source/F2806x_GlobalVariableDefs.c</locationURI>
+		</link>
+		<link>
+			<name>std_drv/F2806x_Gpio.c</name>
+			<type>1</type>
+			<locationURI>C2000WarePATH/device_support/f2806x/common/source/F2806x_Gpio.c</locationURI>
+		</link>
+		<link>
+			<name>std_drv/F2806x_PieCtrl.c</name>
+			<type>1</type>
+			<locationURI>C2000WarePATH/device_support/f2806x/common/source/F2806x_PieCtrl.c</locationURI>
+		</link>
+		<link>
+			<name>std_drv/F2806x_PieVect.c</name>
+			<type>1</type>
+			<locationURI>C2000WarePATH/device_support/f2806x/common/source/F2806x_PieVect.c</locationURI>
+		</link>
+		<link>
+			<name>std_drv/F2806x_SysCtrl.c</name>
+			<type>1</type>
+			<locationURI>C2000WarePATH/device_support/f2806x/common/source/F2806x_SysCtrl.c</locationURI>
+		</link>
+		<link>
+			<name>std_drv/F2806x_usDelay.asm</name>
+			<type>1</type>
+			<locationURI>C2000WarePATH/device_support/f2806x/common/source/F2806x_usDelay.asm</locationURI>
+		</link>
+	</linkedResources>
 	<variableList>
 		<variable>
 			<name>C2000WarePATH</name>
-			<value>file:/E:/TI/C2000Ware_26_01_00_00</value>
+			<value>file:/D:/TI/C2000Ware_26_01_00_00</value>
 		</variable>
 	</variableList>
 </projectDescription>
