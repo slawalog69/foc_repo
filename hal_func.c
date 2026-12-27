@@ -10,7 +10,7 @@ return 0;
 
 float hal_get_electrical_angle_rad(){
 
-    return 2.657216493255;
+    return   get_Angle_RAD();
 }
 
 void hal_read_currents(float *ia, float *ib){
@@ -19,9 +19,10 @@ void hal_read_currents(float *ia, float *ib){
     *ib =5.3;
 }
 
-float hal_read_dc_bus(void){
-
-
+float hal_read_dc_bus(void){ 
     return 24.2;
 }
+
+
+
 

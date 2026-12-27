@@ -8,6 +8,7 @@ void std_drv_ini();
 int main(void)
 {
 	std_drv_ini();
+    ini_ResolverSimulanor();
 	InitEPwmGPIOAndModules( );
 // Globals
 	return 0;

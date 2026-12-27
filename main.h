@@ -125,4 +125,10 @@ extern  void pi_reset(PIController *pi);
 __interrupt void pwm_control_isr(void);
 
 void InitEPwmGPIOAndModules(void);
+
+
+//==================
+extern  void ini_ResolverSimulanor();
+extern float get_Angle_RAD();
+
 #endif

@@ -91,23 +91,23 @@ FOCOutput foc_step(FOCController *foc)
         return out;
     }
 
-    const float theta = wrap_angle(foc->theta_e);
-    const float c = cosf(theta);
-    const float s = sinf(theta);
+     float theta = wrap_angle(foc->theta_e);
+     float c = cosf(theta);
+     float s = sinf(theta);
 
     // Clarke для трёхпроводного двигателя: ic = -ia - ib.
-    const float i_alpha = foc->ia;
-    const float i_beta  = (foc->ia + 2.0f * foc->ib) * FOC_INV_SQRT3;
+     float i_alpha = foc->ia;
+     float i_beta  = (foc->ia + 2.0f * foc->ib) * FOC_INV_SQRT3;
 
     // Park
-    const float id =  i_alpha * c + i_beta * s;
-    const float iq = -i_alpha * s + i_beta * c;
+     float id =  i_alpha * c + i_beta * s;
+     float iq = -i_alpha * s + i_beta * c;
 
     out.id = id;
     out.iq = iq;
 
     // Линейный предел напряжения для SVPWM.
-    const float v_limit = foc->vbus * FOC_INV_SQRT3;
+     float v_limit = foc->vbus * FOC_INV_SQRT3;
 
     foc->pi_d.out_min = -v_limit;
     foc->pi_d.out_max =  v_limit;
@@ -118,21 +118,21 @@ FOCOutput foc_step(FOCController *foc)
     float vq = pi_run(&foc->pi_q, foc->iq_ref - iq, foc->dt);
 
     // Ограничение суммарного вектора напряжения.
-    const float vmag = sqrtf(vd * vd + vq * vq);
+     float vmag = sqrtf(vd * vd + vq * vq);
     if (vmag > v_limit && vmag > 0.0f) {
-        const float scale = v_limit / vmag;
+         float scale = v_limit / vmag;
         vd *= scale;
         vq *= scale;
     }
 
     // Inverse Park
-    const float v_alpha = vd * c - vq * s;
-    const float v_beta  = vd * s + vq * c;
+     float v_alpha = vd * c - vq * s;
+     float v_beta  = vd * s + vq * c;
 
     // Обратное Clarke: фазные опорные напряжения.
-    const float va = v_alpha;
-    const float vb = -0.5f * v_alpha + 0.5f * FOC_SQRT3 * v_beta;
-    const float vc = -0.5f * v_alpha - 0.5f * FOC_SQRT3 * v_beta;
+     float va = v_alpha;
+     float vb = -0.5f * v_alpha + 0.5f * FOC_SQRT3 * v_beta;
+     float vc = -0.5f * v_alpha - 0.5f * FOC_SQRT3 * v_beta;
 
     // SVPWM через добавление common-mode составляющей.
     float vmax = va;
@@ -143,7 +143,7 @@ FOCOutput foc_step(FOCController *foc)
     if (vb < vmin) vmin = vb;
     if (vc < vmin) vmin = vc;
 
-    const float v_offset = -0.5f * (vmax + vmin);
+     float v_offset = -0.5f * (vmax + vmin);
 
     out.duty_a = clampf_local(0.5f + (va + v_offset) / foc->vbus,
                               0.0f, 1.0f);
