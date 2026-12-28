@@ -4,12 +4,12 @@
         <cconfiguration id="com.ti.ccstudio.buildDefinitions.C2000.Debug.1459531545">
             <storageModule buildSystemId="org.eclipse.cdt.managedbuilder.core.configurationDataProvider" id="com.ti.ccstudio.buildDefinitions.C2000.Debug.1459531545" moduleId="org.eclipse.cdt.core.settings" name="Debug">
                 <macros>
-                    <stringMacro name="INSTALLROOT_HCCAL" type="VALUE_PATH_DIR" value="E:\TI\C2000Ware_26_01_00_00\libraries\calibration\hrcap"/>
-                    <stringMacro name="INSTALLROOT_F2806x_TO_MWARE" type="VALUE_PATH_DIR" value="E:\TI\C2000Ware_26_01_00_00\device_support\f2806x\MWare"/>
-                    <stringMacro name="INSTALLROOT_F2806x" type="VALUE_PATH_DIR" value="E:\TI\C2000Ware_26_01_00_00\device_support\f2806x"/>
-                    <stringMacro name="C2000WarePATH" type="VALUE_PATH_DIR" value="E:\TI\C2000Ware_26_01_00_00"/>
-                    <stringMacro name="INSTALLROOT_IQMATH" type="VALUE_PATH_DIR" value="E:\TI\C2000Ware_26_01_00_00\libraries\math\IQmath\c28"/>
-                    <stringMacro name="INSTALLROOT_FASTRTS" type="VALUE_PATH_DIR" value="E:\TI\C2000Ware_26_01_00_00\libraries\math\FPUfastRTS\c28"/>
+                    <stringMacro name="INSTALLROOT_HCCAL" type="VALUE_PATH_DIR" value="D:\TI\C2000Ware_26_01_00_00\libraries\calibration\hrcap"/>
+                    <stringMacro name="INSTALLROOT_F2806x_TO_MWARE" type="VALUE_PATH_DIR" value="D:\TI\C2000Ware_26_01_00_00\device_support\f2806x\MWare"/>
+                    <stringMacro name="INSTALLROOT_F2806x" type="VALUE_PATH_DIR" value="D:\TI\C2000Ware_26_01_00_00\device_support\f2806x"/>
+                    <stringMacro name="C2000WarePATH" type="VALUE_PATH_DIR" value="D:\TI\C2000Ware_26_01_00_00"/>
+                    <stringMacro name="INSTALLROOT_IQMATH" type="VALUE_PATH_DIR" value="D:\TI\C2000Ware_26_01_00_00\libraries\math\IQmath\c28"/>
+                    <stringMacro name="INSTALLROOT_FASTRTS" type="VALUE_PATH_DIR" value="D:\TI\C2000Ware_26_01_00_00\libraries\math\FPUfastRTS\c28"/>
                 </macros>
                 <externalSettings/>
                 <extensions>
@@ -48,12 +48,12 @@
                                 </option>
                                 <option id="com.ti.ccstudio.buildDefinitions.C2000_25.11.compilerID.DIAG_WRAP.564675422" superClass="com.ti.ccstudio.buildDefinitions.C2000_25.11.compilerID.DIAG_WRAP" value="com.ti.ccstudio.buildDefinitions.C2000_25.11.compilerID.DIAG_WRAP._none" valueType="enumerated"/>
                                 <option id="com.ti.ccstudio.buildDefinitions.C2000_25.11.compilerID.INCLUDE_PATH.1343689848" superClass="com.ti.ccstudio.buildDefinitions.C2000_25.11.compilerID.INCLUDE_PATH" valueType="includePath">
+                                    <listOptionValue value="${CG_TOOL_ROOT}/include"/>
                                     <listOptionValue value="${C2000WarePATH}\device_support\f2806x\headers\include"/>
-                                    <listOptionValue value="C:/ti/ccs2101/ccs/tools/compiler/ti-cgt-c2000_25.11.1.LTS/include"/>
-                                    <listOptionValue value="E:/TI/C2000Ware_26_01_00_00/device_support/f2806x/headers/include"/>
-                                    <listOptionValue value="E:/TI/C2000Ware_26_01_00_00/device_support/f2806x/common/include"/>
-                                    <listOptionValue value="E:/TI/C2000Ware_26_01_00_00/libraries/math/IQmath/c28/include"/>
-                                    <listOptionValue value="E:/TI/C2000Ware_26_01_00_00/libraries/math/FPUfastRTS/c28/include"/>
+                                    <listOptionValue value="${C2000_CG_ROOT}/include"/>
+                                    <listOptionValue value="${INSTALLROOT_F2806x}/common/include"/>
+                                    <listOptionValue value="${C2000WarePATH}/libraries/math/IQmath/c28/include"/>
+                                    <listOptionValue value="${C2000WarePATH}/libraries/math/FPUfastRTS/c28/include"/>
                                 </option>
                                 <option id="com.ti.ccstudio.buildDefinitions.C2000_25.11.compilerID.ABI.1553572117" superClass="com.ti.ccstudio.buildDefinitions.C2000_25.11.compilerID.ABI" value="com.ti.ccstudio.buildDefinitions.C2000_25.11.compilerID.ABI.coffabi" valueType="enumerated"/>
                                 <option id="com.ti.ccstudio.buildDefinitions.C2000_25.11.compilerID.DEFINE.1446789452" superClass="com.ti.ccstudio.buildDefinitions.C2000_25.11.compilerID.DEFINE" valueType="definedSymbols">
@@ -79,11 +79,10 @@
                                 <option id="com.ti.ccstudio.buildDefinitions.C2000_25.11.linkerID.DISPLAY_ERROR_NUMBER.3005769" superClass="com.ti.ccstudio.buildDefinitions.C2000_25.11.linkerID.DISPLAY_ERROR_NUMBER" value="false" valueType="boolean"/>
                                 <option id="com.ti.ccstudio.buildDefinitions.C2000_25.11.linkerID.DIAG_WRAP.133896142" superClass="com.ti.ccstudio.buildDefinitions.C2000_25.11.linkerID.DIAG_WRAP" value="com.ti.ccstudio.buildDefinitions.C2000_25.11.linkerID.DIAG_WRAP._none" valueType="enumerated"/>
                                 <option id="com.ti.ccstudio.buildDefinitions.C2000_25.11.linkerID.SEARCH_PATH.828010370" superClass="com.ti.ccstudio.buildDefinitions.C2000_25.11.linkerID.SEARCH_PATH" valueType="libPaths">
-                                    <listOptionValue value="C:/ti/ccs2101/ccs/tools/compiler/ti-cgt-c2000_25.11.1.LTS/lib"/>
-                                    <listOptionValue value="C:/ti/ccs2101/ccs/tools/compiler/ti-cgt-c2000_25.11.1.LTS/include"/>
-                                    <listOptionValue value="E:/TI/C2000Ware_26_01_00_00/device_support/f2806x/common/lib"/>
-                                    <listOptionValue value="E:/TI/C2000Ware_26_01_00_00/libraries/math/IQmath/c28/lib"/>
-                                    <listOptionValue value="E:/TI/C2000Ware_26_01_00_00/libraries/math/FPUfastRTS/c28/lib"/>
+                                    <listOptionValue value="${C2000_CG_ROOT}/lib"/>
+                                    <listOptionValue value="${C2000_CG_ROOT}/include"/>
+                                    <listOptionValue value="${C2000WarePATH}/libraries/math/IQmath/c28/lib"/>
+                                    <listOptionValue value="${C2000WarePATH}/libraries/math/FPUfastRTS/c28/lib"/>
                                 </option>
                                 <option id="com.ti.ccstudio.buildDefinitions.C2000_25.11.linkerID.LIBRARY.849267811" superClass="com.ti.ccstudio.buildDefinitions.C2000_25.11.linkerID.LIBRARY" valueType="libs">
                                     <listOptionValue value="libc.a"/>
