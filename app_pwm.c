@@ -90,9 +90,9 @@ void InitEPwmGPIOAndModules(void)
      * ePWM1 — master; ePWM2/3 запускаются одновременно при
      * повторном включении TBCLKSYNC.
      */
-    CONFIG_EPWM(EPwm1Regs, 1); 
-    CONFIG_EPWM(EPwm2Regs, 0);
-    CONFIG_EPWM(EPwm3Regs, 0);
+    CONFIG_EPWM(EPwm1Regs, 1, tbprd); 
+    CONFIG_EPWM(EPwm2Regs, 0, tbprd);
+    CONFIG_EPWM(EPwm3Regs, 0, tbprd);
 
     EALLOW;
     SysCtrlRegs.PCLKCR0.bit.TBCLKSYNC = 1;
@@ -233,34 +233,5 @@ void hal_clear_pwm_trip(void)
 или входу отключения драйвера.*/
 
 
-
-/* Синтаксис ISR зависит от компилятора и настроек проекта TI. */
-__interrupt void pwm_control_isr(void)
-{
-    float ia, ib;
-
-    hal_read_currents(&ia, &ib);
-
-    g_foc.ia = ia;
-    g_foc.ib = ib;
-    g_foc.vbus = hal_read_dc_bus();
-    g_foc.theta_e = hal_get_electrical_angle_rad();
-
-    if (hal_fault_active() || g_trip_fault) {
-        hal_force_pwm_off();
-        pi_reset((PIController *)&g_foc.pi_d);
-        pi_reset((PIController *)&g_foc.pi_q);
-    } else {
-        FOCOutput o = foc_step((FOCController *)&g_foc);
-
-        if (o.valid) {
-            hal_write_pwm(o.duty_a, o.duty_b, o.duty_c);
-        } else {
-            hal_force_pwm_off();
-        }
-    }
-
-    /* Здесь также нужно подтвердить/сбросить флаг прерывания ePWM. */
-}
 
 

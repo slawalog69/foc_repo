@@ -1,7 +1,6 @@
 
 
 #include "F2806x_Device.h" // Headerfile Include File
-#include "F2806x_Cputimers.h" // Headerfile Include File
 
 #include <math.h>
 #include <stdint.h>
@@ -19,13 +18,15 @@ typedef struct {
   float sin_out, cos_out;
   float angle_rad;
   float Angl_deg;
+  float Angl_deg_full;
+
   Uint32 phase_acc;
   Uint16 idx;
 } resolver;
 
 volatile resolver Rsolv; // результаты, видимые вне ISR
 
-static void mInitCpuTim(  float Freq, float Period);
+static void mInitCpuTim(float Freq, float Period);
 static struct CPUTIMER_VARS CpuTim2;
 
 // step = (RPM/60)) * Ts * 2^32
@@ -72,7 +73,10 @@ inline void incPhase() { Rsolv.phase_acc += freq_step; }
 float get_Angle_RAD() {
   // float x, y;
   get_SinCos();
-  return atan2f(Rsolv.sin_out, Rsolv.cos_out);
+  Rsolv.angle_rad = atan2f(Rsolv.sin_out, Rsolv.cos_out);
+  Rsolv.Angl_deg  = Rsolv.angle_rad * RAD_to_DEG;
+  Rsolv.Angl_deg_full = Rsolv.Angl_deg<0.0?Rsolv.Angl_deg+360.0:Rsolv.Angl_deg;
+  return Rsolv.angle_rad;
 }
 
 //
@@ -81,19 +85,19 @@ float get_Angle_RAD() {
 //=================================
 __interrupt void cpu_timer2_isr(void) {
   CpuTim2.InterruptCount++;
-  GpioDataRegs.GPBTOGGLE.bit.GPIO42 = 1;
+  // GpioDataRegs.GPBTOGGLE.bit.GPIO42 = 1;
   incPhase();
 }
 
-static void mInitCpuTim(  float Freq, float Period) {
+static void mInitCpuTim( float Freq, float Period) {
 
   //
   // Interrupts that are used in this example are re-mapped to
   // ISR functions found within this file.
   //
   EALLOW; // This is needed to write to EALLOW protected registers
-  // PieVectTable.TINT0 = &cpu_timer0_isr;
-  // PieVectTable.TINT1 = &cpu_timer1_isr;
+  // // PieVectTable.TINT0 = &cpu_timer0_isr;
+  // // PieVectTable.TINT1 = &cpu_timer1_isr;
   PieVectTable.TINT2 = &cpu_timer2_isr;
   EDIS;
 
@@ -128,8 +132,8 @@ static void mInitCpuTim(  float Freq, float Period) {
   // 5. Разрешить прерывание таймера
   CpuTim2.RegsAddr->TCR.bit.TIE = 1;
 
-  // 6. Разрешить CPU-линию INT14 (PIE для TINT2 не нужен!)
-  IER |= M_INT14;
+  // // 6. Разрешить CPU-линию INT14 (PIE для TINT2 не нужен!)
+  // IER |= M_INT14;
 
   // 7. Запустить таймер
   CpuTim2.RegsAddr->TCR.bit.TSS = 0;

@@ -8,9 +8,37 @@ void std_drv_ini();
 int main(void)
 {
 	std_drv_ini();
-    ini_ResolverSimulanor();
+    EALLOW;
+    PieVectTable.EPWM1_INT = &pwm_control_isr;
+    EDIS;    // This is needed to disable write to EALLOW protected registers
+    // ini_ResolverSimulanor();
 	InitEPwmGPIOAndModules( );
+    
+    EALLOW;
+    GpioCtrlRegs.GPBMUX1.bit.GPIO42 = 0;  // 0=GPIO
+    GpioCtrlRegs.GPBDIR.bit.GPIO42 = 1;	  // 1=OUTput,  0=INput 
+    GpioDataRegs.GPBCLEAR.bit.GPIO42 = 1; // uncomment if --> Set Low initially 
+    EDIS;    // This is needed to disable write to EALLOW protected registers
+       
+    // Interrupts that are used in this example are re-mapped to
+    // ISR functions found within this file.
+ini_ResolverSimulanor();
+
+    EPwm1Regs.ETSEL.bit.INTSEL = ET_CTR_ZERO; // ET_CTR_PRDZERO;     // Select INT on Zero event
+    EPwm1Regs.ETSEL.bit.INTEN = 1;  // Enable INT
+    EPwm1Regs.ETPS.bit.INTPRD =  ET_1ST;  //   ET_3RD;   //  // Generate INT on 1st event
+//Разрешить CPU-линию INT14 (PIE для TINT2 не нужен!)
+  IER |= M_INT14;
+  IER |= M_INT3;
+  
+    PieCtrlRegs.PIEIER3.bit.INTx1 = 1;
+
+    EINT;   // Enable Global interrupt INTM
+    ERTM;   // Enable Global realtime interrupt DBGM
 // Globals
+    while(1){
+        
+    }
 	return 0;
 }
 
@@ -54,12 +82,7 @@ void std_drv_ini(){
     //
     InitPieVectTable();
  
-    // Interrupts that are used in this example are re-mapped to
-    // ISR functions found within this file.
-    //
-    EALLOW;  // This is needed to write to EALLOW protected register
-    PieVectTable.EPWM1_INT = &pwm_control_isr;
-    EDIS;    // This is needed to disable write to EALLOW protected registers
+
  
     // Step 4. Initialize all the Device Peripherals:
     // This function is found in F2806x_InitPeripherals.c
@@ -70,6 +93,45 @@ void std_drv_ini(){
  
     // return NO_ERR;
 }
+
+extern FOCController g_foc;
+/* Синтаксис ISR зависит от компилятора и настроек проекта TI. */
+__interrupt void pwm_control_isr(void)
+{
+    // float ia, ib;
+
+    hal_read_currents( &g_foc.ia, &g_foc.ib); //  (&ia, &ib);
+
+    // g_foc.ia = ia;
+    // g_foc.ib = ib;
+    g_foc.vbus = hal_read_dc_bus();
+    g_foc.theta_e = hal_get_electrical_angle_rad();
+
+    // if (hal_fault_active() || g_trip_fault) {
+    //     hal_force_pwm_off();
+    //     pi_reset((PIController *)&g_foc.pi_d);
+    //     pi_reset((PIController *)&g_foc.pi_q);
+    // } else {
+        FOCOutput o = foc_step((FOCController *)&g_foc);
+
+        if (o.valid) {
+            hal_write_pwm(o.duty_a, o.duty_b, o.duty_c);
+        } else {
+            hal_force_pwm_off();
+        }
+    // }
+
+    /* Здесь также нужно подтвердить/сбросить флаг прерывания ePWM. */
+
+    
+    GpioDataRegs.GPBTOGGLE.bit.GPIO42 = 1; 
+EPwm1Regs.ETCLR.bit.INT = 1;
+PieCtrlRegs.PIEACK.bit.ACK3 = 1;
+
+}
+
+
+
 //========================
 //
 // End of File

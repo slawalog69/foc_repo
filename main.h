@@ -19,7 +19,7 @@
  * Замените на фактическую частоту после настройки PLL.
  */
 #define SYSCLK_HZ       90000000UL
-#define PWM_FREQ_HZ       20000UL
+#define PWM_FREQ_HZ       10000UL
 
  
 
@@ -37,9 +37,9 @@
 /*
  * Инициализация одного ePWM.
  * master = 1 для ePWM1, который задаёт синхронизацию;
- * master = 0 для ePWM2/3.
+ * master = 0 для ePWM2/3. TB_COUNT_UP
  */
-#define CONFIG_EPWM(P, MASTER)                                      \
+#define CONFIG_EPWM(P, MASTER, tbPRD)                                      \
     do {                                                            \
         (P).TBCTL.bit.CTRMODE   = TB_COUNT_UPDOWN;                   \
         (P).TBCTL.bit.PHSEN     = TB_DISABLE;                        \
@@ -47,7 +47,7 @@
         (P).TBCTL.bit.CLKDIV    = TB_DIV1;                           \
         (P).TBCTL.bit.PRDLD     = TB_SHADOW;                         \
         (P).TBCTR               = 0U;                               \
-        (P).TBPRD               = (uint16_t)tbprd;                   \
+        (P).TBPRD               = (uint16_t)tbPRD;                   \
                                                                     \
         if (MASTER)                                                  \
             (P).TBCTL.bit.SYNCOSEL = TB_CTR_ZERO;                    \
@@ -57,7 +57,7 @@
         /* CMPA загружается в shadow-регистр на нулевом счётчике. */ \
         (P).CMPCTL.bit.SHDWAMODE = CC_SHADOW;                        \
         (P).CMPCTL.bit.LOADAMODE = CC_CTR_ZERO;                      \
-        (P).CMPA.half.CMPA       = (uint16_t)(tbprd / 2U);            \
+        (P).CMPA.half.CMPA       = (uint16_t)(tbPRD / 2U);            \
                                                                     \
         /* ePWMxA: переключение на совпадениях вверх/вниз. */        \
         (P).AQCTLA.bit.CAU = AQ_CLEAR;                               \
@@ -130,5 +130,5 @@ void InitEPwmGPIOAndModules(void);
 //==================
 extern  void ini_ResolverSimulanor();
 extern float get_Angle_RAD();
-
+__interrupt void cpu_timer2_isr(void) ;
 #endif
